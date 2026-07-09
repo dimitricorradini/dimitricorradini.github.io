@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================= -->
+<!--  EDIT: page metadata (shows in browser tab, Google, and       -->
+<!--  link previews on Slack/Twitter/etc.)                         -->
+<!-- ============================================================= -->
+<title>Dimitri Corradini — Theoretical Physics, MPP Garching</title>
+<meta name="description" content="Dimitri Corradini, PhD student in the Quantum Field Theory group at the Max Planck Institute for Physics (MPP), Garching. Research on scattering amplitudes and Feynman integrals in N=4 super Yang-Mills theory.">
+<meta name="author" content="Dimitri Corradini">
+
+<!-- Open Graph / social preview. EDIT the url + image once the site is live. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dimitri Corradini — Theoretical Physics">
+<meta property="og:description" content="PhD student, Quantum Field Theory group, Max Planck Institute for Physics, Garching.">
+<meta property="og:url" content="https://dimitricorradini.github.io/">
+<meta property="og:image" content="https://dimitricorradini.github.io/preview.png">
+
+<!-- Small inline favicon (a stylised loop). No extra file needed. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A3A66'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F6F7F9' stroke-width='2'/%3E%3Cline x1='4' y1='16' x2='9' y2='16' stroke='%23F6F7F9' stroke-width='2'/%3E%3Cline x1='23' y1='16' x2='28' y2='16' stroke='%23F6F7F9' stroke-width='2'/%3E%3C/svg%3E">
+
+<!-- Typefaces: a scholarly serif (voice) + a technical grotesque (utility). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- MathJax: lets you write LaTeX in the text, e.g. $\mathcal{N}=4$ or $$\int \dots$$ -->
+<!-- NOTE: single $...$ inline math is enabled below. That means a literal "$"    -->
+<!-- anywhere in your text will be read as the start of a formula. If you ever     -->
+<!-- need a plain dollar sign, write \$ , or remove ['$','$'] from inlineMath.      -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)'], ['$', '$']],
+      displayMath: [['\\[', '\\]'], ['$$', '$$']]
+    },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+/* =================================================================
+   DESIGN TOKENS  —  change these to restyle the whole site at once
+   ================================================================= */
+:root{
+  /* Palette: cool "ink on technical paper", deep indigo-slate accent */
+  --paper:        #F6F7F9;
+  --paper-raised: #FFFFFF;
+  --ink:          #16181D;   /* headings */
+  --text:         #2C3138;   /* body copy */
+  --ink-soft:     #565C66;   /* secondary text */
+  --ink-faint:    #878D97;   /* metadata, captions */
+  --rule:         #E1E4E9;   /* hairlines */
+  --rule-strong:  #C9CDD4;
+  --accent:       #2A3A66;   /* structural marks */
+  --accent-link:  #33447A;   /* links */
+  --accent-tint:  rgba(42,58,102,.06);
+  --accent-tint2: rgba(42,58,102,.12);
+
+  /* Type */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans:  "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:  ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout */
+  --measure: 68rem;     /* max content width */
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-gap: clamp(3.5rem, 8vw, 6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } }
+
+body{
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.075rem;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { color: var(--ink); font-weight: 600; line-height: 1.15; margin: 0; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent-link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+
+/* Accessible focus ring */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Skip link for keyboard users */
+.skip-link{
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--ink); color: #fff; padding: .6rem 1rem;
+  font-family: var(--font-sans); font-size: .85rem; border-radius: 0 0 6px 0;
+}
+.skip-link:focus{ left: 0; color: #fff; }
+
+.wrap{ max-width: var(--measure); margin-inline: auto; padding-inline: var(--gutter); }
+
+.eyebrow{
+  font-family: var(--font-sans);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+
+/* =================================================================
+   NAV
+   ================================================================= */
+.nav{
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: saturate(150%) blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner{
+  max-width: var(--measure); margin-inline: auto;
+  padding: .85rem var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.brand{
+  font-family: var(--font-serif); font-weight: 600; font-size: 1.05rem;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.brand:hover{ color: var(--ink); }
+.nav-links{
+  display: flex; align-items: center; gap: 1.6rem;
+  list-style: none; margin: 0; padding: 0;
+}
+.nav-link{
+  font-family: var(--font-sans); font-size: .9rem; font-weight: 400;
+  color: var(--ink-soft); text-decoration: none;
+}
+.nav-link:hover{ color: var(--ink); }
+.nav-cta{
+  font-family: var(--font-sans); font-size: .88rem; font-weight: 500;
+  color: var(--accent-link); text-decoration: none;
+  border: 1px solid var(--rule-strong); border-radius: 7px;
+  padding: .42rem .8rem;
+}
+.nav-cta:hover{ color: var(--ink); border-color: var(--ink); background: var(--accent-tint); }
+.nav-toggle{ display: none; }
+
+/* =================================================================
+   HERO
+   ================================================================= */
+.hero{ position: relative; overflow: hidden; }
+.hero-grid{
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start;
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+.hero-name{
+  font-weight: 300;
+  font-size: clamp(2.6rem, 6.2vw, 4.3rem);
+  letter-spacing: -0.01em;
+  margin: .1rem 0 .5rem;
+}
+.hero-role{
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: var(--ink-soft); margin: 0 0 1.4rem;
+}
+.hero-role strong{ color: var(--ink); font-weight: 600; }
+.hero-summary{ max-width: 38rem; margin: 0 0 1.6rem; }
+.hero-summary a{ font-weight: 600; }
+
+.links{ display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.link-chip{
+  font-family: var(--font-sans); font-size: .86rem; font-weight: 400;
+  color: var(--ink-soft); text-decoration: none;
+  border: 1px solid var(--rule-strong); border-radius: 7px;
+  padding: .42rem .78rem; background: var(--paper-raised);
+  transition: border-color .15s, color .15s, background .15s;
+}
+.link-chip:hover{ color: var(--ink); border-color: var(--accent); background: var(--accent-tint); }
+
+/* Monogram / portrait tile — replace with a real headshot (see comment below) */
+.portrait{
+  width: clamp(9rem, 15vw, 12.5rem);
+  aspect-ratio: 1/1;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--accent-tint);
+  display: grid; place-items: center;
+  position: relative; overflow: hidden;
+  color: var(--accent);
+}
+.portrait img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait .monogram{ font-family: var(--font-serif); font-weight: 300; font-size: 3.2rem; letter-spacing: .04em; }
+
+/* Faint subject motif: a stylised penta-box integral with a dotted numerator arc */
+.hero-motif{
+  position: absolute; right: -3rem; bottom: -2.5rem;
+  width: min(46rem, 62%); height: auto;
+  color: var(--accent); opacity: .16;
+  pointer-events: none; z-index: -1;
+}
+@media (prefers-reduced-motion: no-preference){
+  .hero-motif{ animation: fade-in 1.4s ease both; }
+  .hero-inner > *{ animation: rise 0.7s ease both; }
+  .hero-inner > *:nth-child(2){ animation-delay: .05s; }
+  .hero-inner > *:nth-child(3){ animation-delay: .10s; }
+  .hero-inner > *:nth-child(4){ animation-delay: .15s; }
+}
+@keyframes rise{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform:none; } }
+@keyframes fade-in{ from{ opacity:0;} to{ opacity:.16; } }
+
+/* =================================================================
+   SECTIONS
+   ================================================================= */
+.section{ padding-block: var(--section-gap); border-top: 1px solid var(--rule); }
+.section-title{ font-size: clamp(1.55rem, 3.2vw, 2.05rem); margin-bottom: 1.4rem; }
+.section-body{ max-width: 44rem; }
+.lead{ font-size: 1.14rem; color: var(--text); }
+
+/* Research themes */
+.themes{ list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+.theme{ padding-left: 1.15rem; position: relative; }
+.theme::before{
+  content: ""; position: absolute; left: 0; top: .72em;
+  width: .5rem; height: .5rem; border: 1.5px solid var(--accent); border-radius: 50%;
+}
+.theme h3{ font-size: 1.06rem; font-weight: 600; margin-bottom: .15rem; }
+.theme p{ color: var(--ink-soft); margin: 0; font-size: 1rem; }
+
+/* Publications */
+.pubs{ margin: 0; padding: 0; list-style: none; display: grid; gap: 1.9rem; }
+.pub{ display: grid; gap: .3rem; }
+.pub-title{ font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
+.pub-title a{ color: var(--ink); text-decoration: none; }
+.pub-title a:hover{ color: var(--accent-link); text-decoration: underline; }
+.pub-authors{ color: var(--ink-soft); font-size: 1rem; }
+.pub-authors .me{ color: var(--ink); font-weight: 600; }
+.pub-meta{ font-family: var(--font-mono); font-size: .82rem; color: var(--ink-faint); }
+.pub-links{ display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .2rem; }
+.pub-links a{ font-family: var(--font-sans); font-size: .84rem; text-decoration: none; }
+.pub-links a:hover{ text-decoration: underline; }
+.pub-note{ font-size: .95rem; color: var(--ink-soft); margin-top: 1.6rem; }
+
+/* Talks & teaching */
+.entries{ margin: 0; padding: 0; list-style: none; display: grid; gap: 1.4rem; }
+.entry-title{ font-size: 1.06rem; font-weight: 600; color: var(--ink); }
+.entry-meta{ font-family: var(--font-sans); font-size: .9rem; color: var(--ink-soft); margin-top: .1rem; }
+.entry-meta .where{ color: var(--ink); }
+.entry-date{ font-family: var(--font-mono); font-size: .82rem; color: var(--ink-faint); }
+
+/* Contact */
+.contact-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 44rem; }
+.contact-grid h3{ font-family: var(--font-sans); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: .6rem; }
+.address{ font-style: normal; color: var(--ink-soft); line-height: 1.65; }
+.contact-links{ list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.contact-links a{ font-family: var(--font-sans); font-size: .95rem; text-decoration: none; }
+.contact-links a:hover{ text-decoration: underline; }
+
+/* Footer */
+.footer{ border-top: 1px solid var(--rule); }
+.footer-inner{
+  max-width: var(--measure); margin-inline: auto; padding: 1.8rem var(--gutter);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem;
+  font-family: var(--font-sans); font-size: .82rem; color: var(--ink-faint);
+}
+.footer-inner a{ color: var(--ink-soft); text-decoration: none; }
+.footer-inner a:hover{ color: var(--ink); }
+
+/* =================================================================
+   RESPONSIVE
+   ================================================================= */
+@media (max-width: 820px){
+  .nav-links{
+    position: absolute; top: 100%; right: var(--gutter); left: var(--gutter);
+    flex-direction: column; align-items: flex-start; gap: 0;
+    background: var(--paper-raised); border: 1px solid var(--rule);
+    border-radius: 10px; padding: .4rem 0; margin-top: .4rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    display: none;
+  }
+  .nav-links.open{ display: flex; }
+  .nav-links li{ width: 100%; }
+  .nav-link, .nav-links .nav-cta{
+    display: block; width: 100%; border: 0; border-radius: 0;
+    padding: .7rem 1.1rem; font-size: .95rem;
+  }
+  .nav-links .nav-cta{ color: var(--accent-link); }
+  .nav-toggle{
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: none; border: 1px solid var(--rule-strong); border-radius: 7px;
+    padding: .4rem .7rem; cursor: pointer;
+    font-family: var(--font-sans); font-size: .85rem; color: var(--ink);
+  }
+  .hero-grid{ grid-template-columns: 1fr; }
+  .portrait{ order: -1; }        /* photo above the name on mobile; delete this rule to hide instead */
+  .hero-motif{ display: none; }
+  .contact-grid{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#research">Skip to content</a>
+
+<!-- =============================== NAV =============================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <!-- EDIT: how your name appears in the top-left -->
+    <a class="brand" href="#top">Dimitri&nbsp;Corradini</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a class="nav-link" href="#research">Research</a></li>
+      <li><a class="nav-link" href="#publications">Publications</a></li>
+      <li><a class="nav-link" href="#talks">Talks</a></li>
+      <li><a class="nav-link" href="#beyond">Beyond</a></li>
+      <li><a class="nav-link" href="#contact">Contact</a></li>
+      <!-- EDIT: point href to your CV file, e.g. cv.pdf -->
+      <li><a class="nav-cta" href="cv.pdf">CV&nbsp;↗</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- =============================== HERO ============================== -->
+<section class="hero" id="top">
+  <!-- Subject motif: a stylised penta-box loop integral with a dotted numerator arc.
+       Decorative only (aria-hidden). Recolour via --accent. -->
+  <svg class="hero-motif" viewBox="0 0 560 340" fill="none" aria-hidden="true"
+       stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- box loop -->
+    <path d="M150 110 H250 V230 H150 Z"/>
+    <!-- pentagon loop sharing the 250,110–250,230 edge -->
+    <path d="M250 110 L360 80 L440 170 L360 260 L250 230"/>
+    <!-- external legs -->
+    <path d="M150 110 L116 84"/>
+    <path d="M150 230 L116 256"/>
+    <path d="M360 80 L392 48"/>
+    <path d="M440 170 L486 170"/>
+    <path d="M360 260 L392 292"/>
+    <!-- numerator insertion (dotted arc) -->
+    <path d="M150 230 Q300 40 440 170" stroke-dasharray="2 7"/>
+    <!-- vertices -->
+    <g fill="currentColor" stroke="none">
+      <circle cx="150" cy="110" r="3.4"/><circle cx="250" cy="110" r="3.4"/>
+      <circle cx="250" cy="230" r="3.4"/><circle cx="150" cy="230" r="3.4"/>
+      <circle cx="360" cy="80" r="3.4"/><circle cx="440" cy="170" r="3.4"/>
+      <circle cx="360" cy="260" r="3.4"/>
+    </g>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div class="hero-inner">
+      <p class="eyebrow">Max Planck Institute for Physics · Garching</p>
+      <h1 class="hero-name">Dimitri Corradini</h1>
+      <p class="hero-role"><strong>PhD Student</strong> · Quantum Field Theory group</p>
+
+      <!-- EDIT: your one-paragraph research summary. Two or three sentences is plenty.
+           LaTeX works here, e.g. $\mathcal{N}=4$ super Yang–Mills. -->
+      <p class="hero-summary">
+        I work on scattering amplitudes and Feynman integrals in maximally supersymmetric
+        ($\mathcal{N}=4$) Yang–Mills theory, in the group of
+        <a href="https://www.mpp.mpg.de/ueber-uns/organisation/direktoren/prof-dr-johannes-henn" target="_blank" rel="noopener">Prof. Dr. Johannes Henn</a>.
+        My current focus is the multi-loop structure of MHV and NMHV integrands in momentum-twistor
+        space, and bootstrap methods constrained by their infrared and collinear behaviour.
+      </p>
+
+      <ul class="links">
+        <!-- EDIT every href below. Placeholders are marked. -->
+        <li><a class="link-chip" href="mailto:dcorradi@mpp.mpg.de">Email</a></li>
+        <li><a class="link-chip" href="https://arxiv.org/a/corradini_d_1" target="_blank" rel="noopener">arXiv</a></li>
+        <li><a class="link-chip" href="https://inspirehep.net/authors/XXXXXXX" target="_blank" rel="noopener">INSPIRE-HEP</a></li>
+        <li><a class="link-chip" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener">ORCID</a></li>
+        <li><a class="link-chip" href="https://scholar.google.com/citations?user=XXXXXXXX" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><a class="link-chip" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+
+    <!-- Portrait. To use a real photo: put profile.jpg next to this file and
+         replace the <div class="monogram"> line with:
+         <img src="profile.jpg" alt="Dimitri Corradini">
+         To remove the portrait entirely, delete this whole <div class="portrait"> block. -->
+    <div class="portrait">
+      <img src="profile.jpg" alt="Dimitri Corradini">
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ========================= RESEARCH ========================= -->
+  <section class="section" id="research">
+    <p class="eyebrow">Research</p>
+    <h2 class="section-title">Amplitudes, integrals, and infrared physics</h2>
+
+    <div class="section-body">
+      <!-- EDIT: a short overview, then the themes list below. -->
+      <p class="lead">
+        Scattering amplitudes in planar $\mathcal{N}=4$ super Yang–Mills are unusually rigid:
+        dual conformal symmetry, Yangian invariance, and their analytic structure often fix
+        an integrand almost completely. I study how far these constraints — together with the
+        soft, collinear, and infrared limits of the integrands — determine multi-loop amplitudes.
+        A large part of the work is the infrared structure of the integrals themselves:
+        constructing manifestly finite representations and the subtraction procedures that
+        isolate the finite content of each loop integral. I also work on the infrared behaviour
+        of light scalar fields during inflation.
+      </p>
+
+      <ul class="themes">
+        <li class="theme">
+          <h3>Soft–collinear bootstrap</h3>
+          <p>Constructing MHV and NMHV loop integrands in momentum-twistor space from their
+             soft, collinear, and infrared limits, rather than from Feynman diagrams.</p>
+        </li>
+        <li class="theme">
+          <h3>Finite integrals and infrared subtraction</h3>
+          <p>Building manifestly finite — locally finite — representations of Feynman integrals,
+             and the subtraction procedures that remove their infrared divergences to expose the
+             finite part cleanly, without a regulator obscuring the structure.</p>
+        </li>
+        <li class="theme">
+          <h3>Light scalars in inflation</h3>
+          <p>The infrared behaviour of the long-wavelength modes of light scalar fields during
+             inflation.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= PUBLICATIONS ======================= -->
+  <section class="section" id="publications">
+    <p class="eyebrow">Publications &amp; Preprints</p>
+    <h2 class="section-title">Selected work</h2>
+
+    <!-- ============================================================
+         EDIT: replace the placeholder entries below with your own.
+         Copy one <li class="pub"> block per paper. Reverse-chronological.
+         Put YOUR name in <span class="me">…</span> so it stands out.
+         ============================================================ -->
+    <ol class="pubs">
+
+      <li class="pub">
+        <div class="pub-title">
+          <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">
+            [Placeholder] Title of your most recent paper or preprint
+          </a>
+        </div>
+        <div class="pub-authors">
+          <span class="me">D. Corradini</span> and [co-authors]
+        </div>
+        <div class="pub-meta">arXiv:XXXX.XXXXX [hep-th] · [year]</div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://arxiv.org/pdf/XXXX.XXXXX" target="_blank" rel="noopener">PDF</a>
+          <a href="https://inspirehep.net/literature?q=XXXX.XXXXX" target="_blank" rel="noopener">INSPIRE</a>
+        </div>
+      </li>
+
+      <li class="pub">
+        <div class="pub-title">
+          <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">
+            [Placeholder] Title of an earlier published paper
+          </a>
+        </div>
+        <div class="pub-authors">
+          <span class="me">D. Corradini</span> and [co-authors]
+        </div>
+        <div class="pub-meta">[Journal] XX (20XX) XXX · arXiv:XXXX.XXXXX [hep-th]</div>
+        <div class="pub-links">
+          <a href="https://doi.org/10.XXXX/XXXX" target="_blank" rel="noopener">Journal (DOI)</a>
+          <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://inspirehep.net/literature?q=XXXX.XXXXX" target="_blank" rel="noopener">INSPIRE</a>
+        </div>
+      </li>
+
+    </ol>
+
+    <p class="pub-note">
+      A complete and always up-to-date list is available on my
+      <a href="https://inspirehep.net/authors/XXXXXXX" target="_blank" rel="noopener">INSPIRE-HEP profile</a>.
+    </p>
+  </section>
+
+  <!-- ========================== TALKS ========================== -->
+  <section class="section" id="talks">
+    <p class="eyebrow">Talks &amp; Presentations</p>
+    <h2 class="section-title">Selected talks</h2>
+
+    <!-- EDIT: one <li class="entry"> per talk. -->
+    <ul class="entries">
+      <li class="entry">
+        <div class="entry-title">[Placeholder] Title of the talk</div>
+        <div class="entry-meta"><span class="where">[Conference or seminar]</span> — [Institution, City]</div>
+        <div class="entry-date">[Month 20XX]</div>
+      </li>
+      <li class="entry">
+        <div class="entry-title">[Placeholder] Title of another talk</div>
+        <div class="entry-meta"><span class="where">[Conference or seminar]</span> — [Institution, City]</div>
+        <div class="entry-date">[Month 20XX]</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===================== BEYOND RESEARCH ====================== -->
+  <!-- Optional personal section. Delete the whole <section> to remove it. -->
+  <section class="section" id="beyond">
+    <p class="eyebrow">Beyond Research</p>
+    <h2 class="section-title">Away from the institute</h2>
+
+    <div class="section-body">
+      <!-- EDIT: add a short personal note here, in your own voice. -->
+      <p>[EDIT: a few sentences about your interests and life outside research — hobbies,
+         background, anything you'd like visitors to know.]</p>
+    </div>
+  </section>
+
+  <!-- ========================== CONTACT ========================= -->
+  <section class="section" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2 class="section-title">Get in touch</h2>
+
+    <div class="contact-grid">
+      <div>
+        <h3>Address</h3>
+        <!-- EDIT: verify your room number and exact address. -->
+        <address class="address">
+          Max Planck Institute for Physics<br>
+          Boltzmannstraße 8<br>
+          85748 Garching bei München<br>
+          Germany
+        </address>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul class="contact-links">
+          <li><a href="mailto:dcorradi@mpp.mpg.de">dcorradi@mpp.mpg.de</a></li>
+          <li><a href="https://inspirehep.net/authors/XXXXXXX" target="_blank" rel="noopener">INSPIRE-HEP</a></li>
+          <li><a href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span id="year"></span> Dimitri Corradini</span>
+    <span>Last updated 2026 · <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle (accessible, minimal)
+  (function () {
+    var btn = document.querySelector('.nav-toggle');
+    var list = document.getElementById('nav-links');
+    if (btn && list) {
+      btn.addEventListener('click', function () {
+        var open = list.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      // Close the menu after tapping a link
+      list.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          list.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    // Keep the footer year current
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
