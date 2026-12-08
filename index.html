@@ -241,6 +241,9 @@ a:focus-visible, button:focus-visible {
 }
 .theme h3{ font-size: 1.06rem; font-weight: 600; margin-bottom: .15rem; }
 .theme p{ color: var(--ink-soft); margin: 0; font-size: 1rem; }
+.theme .theme-ref{ font-family: var(--font-mono); font-size: .82rem; margin-top: .35rem; }
+.theme .theme-ref a{ text-decoration: none; }
+.theme .theme-ref a:hover{ text-decoration: underline; }
 
 /* Publications */
 .pubs{ margin: 0; padding: 0; list-style: none; display: grid; gap: 1.9rem; }
@@ -259,6 +262,8 @@ a:focus-visible, button:focus-visible {
 /* Talks & teaching */
 .entries{ margin: 0; padding: 0; list-style: none; display: grid; gap: 1.4rem; }
 .entry-title{ font-size: 1.06rem; font-weight: 600; color: var(--ink); }
+.entry-title a{ color: var(--ink); text-decoration: none; }
+.entry-title a:hover{ color: var(--accent-link); text-decoration: underline; }
 .entry-meta{ font-family: var(--font-sans); font-size: .9rem; color: var(--ink-soft); margin-top: .1rem; }
 .entry-meta .where{ color: var(--ink); }
 .entry-date{ font-family: var(--font-mono); font-size: .82rem; color: var(--ink-faint); }
@@ -380,8 +385,10 @@ a:focus-visible, button:focus-visible {
       </p>
 
       <ul class="links">
-        <!-- EDIT every href below. Placeholders are marked. -->
+        <!-- Profile links. Add or remove <li> chips as needed. -->
         <li><a class="link-chip" href="mailto:dcorradi@mpp.mpg.de">Email</a></li>
+        <li><a class="link-chip" href="https://inspirehep.net/authors/3199822" target="_blank" rel="noopener">INSPIRE</a></li>
+        <li><a class="link-chip" href="https://orcid.org/0009-0001-6512-6902" target="_blank" rel="noopener">ORCID</a></li>
         <li><a class="link-chip" href="https://github.com/dimitricorradini" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </div>
@@ -421,12 +428,14 @@ a:focus-visible, button:focus-visible {
           <h3>Soft–collinear bootstrap</h3>
           <p>Constructing MHV and NMHV loop integrands in momentum-twistor space from their
              soft, collinear, and infrared limits, rather than from Feynman diagrams.</p>
+          <p class="theme-ref"><a href="https://arxiv.org/abs/2611.37115" target="_blank" rel="noopener">arXiv:2611.37115&nbsp;↗</a></p>
         </li>
         <li class="theme">
           <h3>Finite integrals and infrared subtraction</h3>
           <p>Building manifestly finite — locally finite — representations of Feynman integrals,
              and the subtraction procedures that remove their infrared divergences to expose the
              finite part cleanly, without a regulator obscuring the structure.</p>
+          <p class="theme-ref"><a href="https://arxiv.org/abs/2609.02300" target="_blank" rel="noopener">arXiv:2609.02300&nbsp;↗</a></p>
         </li>
         <li class="theme">
           <h3>Light scalars in inflation</h3>
@@ -443,47 +452,56 @@ a:focus-visible, button:focus-visible {
     <h2 class="section-title">Selected work</h2>
 
     <!-- ============================================================
-         EDIT: replace the placeholder entries.
-         Copy one <li class="pub"> block per paper. Reverse-chronological.
-         Put YOUR name in <span class="me">…</span> so it stands out.
+         One <li class="pub"> block per paper, newest first.
+         Your name goes in <span class="me">…</span> so it stands out.
+
+         When a paper is published, change its meta line and add a DOI link:
+           <div class="pub-meta">JHEP XX (20XX) XXX · arXiv:XXXX.XXXXX [hep-th]</div>
+           <a href="https://doi.org/10.XXXX/XXXX" target="_blank" rel="noopener">Journal (DOI)</a>
          ============================================================ -->
     <ol class="pubs">
 
       <li class="pub">
         <div class="pub-title">
-          <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">
-            [Placeholder]
+          <a href="https://arxiv.org/abs/2611.37115" target="_blank" rel="noopener">
+            Unique loop integrands of planar $\mathcal{N}=4$ super Yang–Mills theory
+            from soft and collinear factorization
           </a>
         </div>
         <div class="pub-authors">
-          <span class="me">D. Corradini</span> and [co-authors]
+          <span class="me">D. Corradini</span> and J. M. Henn
         </div>
-        <div class="pub-meta">arXiv:XXXX.XXXXX [hep-th] · [year]</div>
+        <div class="pub-meta">arXiv:2611.37115 [hep-th] · MPP-2026-226 · November 2026</div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">arXiv</a>
-          <a href="https://arxiv.org/pdf/XXXX.XXXXX" target="_blank" rel="noopener">PDF</a>
-          <a href="https://inspirehep.net/literature?q=XXXX.XXXXX" target="_blank" rel="noopener">INSPIRE</a>
+          <a href="https://arxiv.org/abs/2611.37115" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://arxiv.org/pdf/2611.37115" target="_blank" rel="noopener">PDF</a>
+          <a href="https://inspirehep.net/literature/3234674" target="_blank" rel="noopener">INSPIRE</a>
         </div>
       </li>
 
       <li class="pub">
         <div class="pub-title">
-          <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">
-            [Placeholder] 
+          <a href="https://arxiv.org/abs/2609.02300" target="_blank" rel="noopener">
+            Residues on Permanent Pinches: Finite Integrals and Leading Divergences
           </a>
         </div>
         <div class="pub-authors">
-          <span class="me">D. Corradini</span> and [co-authors]
+          <span class="me">D. Corradini</span>, C. Vergu, and S.-Q. Zhang
         </div>
-        <div class="pub-meta">[Journal] XX (20XX) XXX · arXiv:XXXX.XXXXX [hep-th]</div>
+        <div class="pub-meta">arXiv:2609.02300 [hep-th] · MPP-2026-131 · September 2026</div>
         <div class="pub-links">
-          <a href="https://doi.org/10.XXXX/XXXX" target="_blank" rel="noopener">Journal (DOI)</a>
-          <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">arXiv</a>
-          <a href="https://inspirehep.net/literature?q=XXXX.XXXXX" target="_blank" rel="noopener">INSPIRE</a>
+          <a href="https://arxiv.org/abs/2609.02300" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://arxiv.org/pdf/2609.02300" target="_blank" rel="noopener">PDF</a>
+          <a href="https://inspirehep.net/literature/3198985" target="_blank" rel="noopener">INSPIRE</a>
         </div>
       </li>
 
     </ol>
+
+    <p class="pub-note">
+      Full, up-to-date list on
+      <a href="https://inspirehep.net/authors/3199822" target="_blank" rel="noopener">INSPIRE</a>.
+    </p>
   </section>
 
   <!-- ========================== TALKS ========================== -->
@@ -493,15 +511,33 @@ a:focus-visible, button:focus-visible {
 
     <!-- EDIT: one <li class="entry"> per talk. -->
     <ul class="entries">
+      <!-- Upcoming: uncomment and fill in the title once it is fixed.
       <li class="entry">
-        <div class="entry-title">[Placeholder] Title of the talk</div>
-        <div class="entry-meta"><span class="where">[Conference or seminar]</span> — [Institution, City]</div>
-        <div class="entry-date">[Month 20XX]</div>
+        <div class="entry-title">[Title]</div>
+        <div class="entry-meta"><span class="where">IMPRS Colloquium</span> — Max Planck Institute for Physics, Garching</div>
+        <div class="entry-date">December 2026</div>
+      </li>
+      -->
+      <li class="entry">
+        <div class="entry-title">
+          <a href="https://indico.desy.de/event/54424/contributions/211854/" target="_blank" rel="noopener">Unique Loop Integrands From Factorization Properties</a>
+        </div>
+        <div class="entry-meta"><span class="where">Modern Foundations of Scattering Amplitudes, 2nd annual meeting of the DFG Research Unit</span> — Humboldt-Universität zu Berlin</div>
+        <div class="entry-date">October 2026</div>
       </li>
       <li class="entry">
-        <div class="entry-title">[Placeholder] Title of another talk</div>
-        <div class="entry-meta"><span class="where">[Conference or seminar]</span> — [Institution, City]</div>
-        <div class="entry-date">[Month 20XX]</div>
+        <div class="entry-title">
+          <a href="https://indico.hiskp.uni-bonn.de/event/973/" target="_blank" rel="noopener">Infrared exponentiation at integrand level in $\mathcal{N}=4$ sYM</a>
+        </div>
+        <div class="entry-meta"><span class="where">Modern Foundations of Scattering Amplitudes, kickoff meeting of the DFG Research Unit</span> — Bethe Center for Theoretical Physics, Bonn</div>
+        <div class="entry-date">November 2025</div>
+      </li>
+      <li class="entry">
+        <div class="entry-title">
+          <a href="https://indico.mpp.mpg.de/event/11220/contributions/40894/" target="_blank" rel="noopener">A stochastic formalism for self-interacting scalars in inflation</a>
+        </div>
+        <div class="entry-meta"><span class="where">Young Scientist Workshop</span> — Schloss Ringberg, Tegernsee</div>
+        <div class="entry-date">July 2025</div>
       </li>
     </ul>
   </section>
@@ -538,7 +574,9 @@ a:focus-visible, button:focus-visible {
         <h3>Elsewhere</h3>
         <ul class="contact-links">
           <li><a href="mailto:dcorradi@mpp.mpg.de">dcorradi@mpp.mpg.de</a></li>
-          <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://inspirehep.net/authors/3199822" target="_blank" rel="noopener">INSPIRE</a></li>
+          <li><a href="https://orcid.org/0009-0001-6512-6902" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://github.com/dimitricorradini" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       </div>
     </div>
@@ -550,7 +588,7 @@ a:focus-visible, button:focus-visible {
 <footer class="footer">
   <div class="footer-inner">
     <span>© <span id="year"></span> Dimitri Corradini</span>
-    <span>Last updated 2026 · <a href="#top">Back to top ↑</a></span>
+    <span>Last updated December 2026 · <a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
 
